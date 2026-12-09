@@ -1,0 +1,6 @@
+// Progressive enhancement: navigation remains accessible without JavaScript.
+document.documentElement.classList.add('js');
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav-links');
+if(toggle&&nav){const close=()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');};toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.addEventListener('click',e=>{if(e.target.closest('a'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();toggle.focus();}});}
+const search=document.querySelector('#catalog-search'),filter=document.querySelector('#catalog-filter');
+if(search&&filter){const cards=[...document.querySelectorAll('.catalog-card')],count=document.querySelector('#catalog-count'),empty=document.querySelector('#catalog-empty');function update(){const term=search.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=card.textContent.toLowerCase().includes(term)&&(filter.value==='all'||card.dataset.status===filter.value);card.hidden=!show;if(show)n++;});count.textContent=`${n} ${n===1?'title':'titles'} shown`;empty.hidden=n!==0;}search.addEventListener('input',update);filter.addEventListener('change',update);update();}
