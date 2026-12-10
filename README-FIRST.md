@@ -1,40 +1,33 @@
-# Worldroot Creator Portal v0.3.2 — Password setup, change and recovery
+# Worldroot v0.4 — Founder Administration (initial release)
 
-This patch includes the v0.3.1 email/password login and adds a dedicated recovery page. It is based on the v0.3.1 files verified against the main branch of Nordicmandalorian/Worldroot. It does not change the existing database, roles, photos, profile code, site pages outside the portal or portal-config.js. Keep public registration disabled.
+This patch adds a separate, founder-only administration page to the existing v0.3.2 Creator Portal. No configuration key, password, profile photo, or password-recovery code is replaced. It assumes the v0.2 and v0.3 migrations are already installed.
 
-## 1. Supabase: allow the new password recovery URL
+## Before installing
+- Back up your database and preserve your working v0.3.2 repository revision. Test on a separate Supabase project with suitable test accounts if possible.
+- Review `setup/04-founder-admin.sql`. The singleton founder is preconfigured with the existing founder account UID supplied during setup. It must match an active global administrator in this project. Do not run the migration if the UID does not match.
+- SQL is a one-time transactional migration; do not run it a second time after success. If an error occurs, retain the error message and resolve it before publishing the new files.
 
-In Authentication > URL Configuration, retain the current Site URL and the existing redirect URL:
+## Install
+1. In Supabase SQL Editor, run the entire `setup/04-founder-admin.sql` file. Keep SQL outside your public website folder.
+2. Merge only the supplied `worldroot-site/` files into their matching GitHub paths. Replace `creator.html` and `assets/js/creator.js`; add `admin.html`, `assets/js/admin.js`, and `assets/css/admin.css`. Preserve `portal-config.js`, `password.html`, `password.js`, profile assets, all other site files, and your Vercel root directory.
+3. Commit and redeploy. Sign in normally, then click Administration in the Creator Portal (same browser tab). The link is shown to global administrators; the database allows only the protected founder to use the panel.
 
-    https://worldroot-rgnk.vercel.app/creator.html
+## What this release does
+- Command Center: counts and summaries for each division.
+- Creator Directory: list existing Auth users, provision an inactive creator profile, activate/deactivate workspace access, grant/revoke existing creative roles (except founder changes).
+- Projects: create/edit projects and milestones, assign/remove active creators.
+- Activity: latest 100 actions made via the admin RPC. Dashboard edits are not logged here. This is an operational activity record, not a comprehensive immutable audit system.
+- All admin reads and mutations are server-authorized by database functions. No service_role or SMTP secret is included. Authenticated non-founders and anonymous users must not be able to retrieve the snapshot or mutate data. Founder identity and privileges cannot be modified by this panel. Trusted database operators can still modify them outside the portal.
 
-Add this exact additional redirect URL, then save:
+## Onboarding boundary
+New Auth accounts must still be created/invited in Supabase Authentication > Users. Do not share passwords. The admin panel can provision profiles for those existing accounts. Provision, assign appropriate roles, activate, then have the user sign in. Do not invite external creators until your sending domain and delivery are verified. Direct invitations, division leadership designations, delegated administrators and full profile review are future additions; this release only manages current role vocabulary. Deactivation blocks access governed by existing RLS, not authentication itself.
 
-    https://worldroot-rgnk.vercel.app/password.html
+## Acceptance tests before real onboarding
+- Founder signs in with password and can still edit their profile and reset a password.
+- Open Administration and confirm correct existing creator/role counts. Create a test project, edit it and verify the milestone appears in the Creator Portal. Assign founder to it and verify the activity entry. No delete-project function is included; use a test environment for disposable projects.
+- Use a separate test Auth account (not the founder): provision inactive, assign a role, activate, assign one project. Test that it sees only its permitted projects and own profile/photo, not another user's data. Verify anonymous and non-founder RPC requests are rejected, including direct calls that bypass the UI. Test an ordinary global administrator too: it must not enter founder administration (its existing dashboard project-read permissions are unchanged).
+- Verify founder cannot be deactivated or have roles revoked through RPC; verify no direct browser writes to privileged columns/tables. Verify deactivation blocks restricted data reads and storage access. Previously displayed or downloaded data cannot be recalled.
+- Check that password recovery and Resend still work, and inspect mobile layout.
 
-Do not replace the existing creator.html URL. Do not use wildcard redirect URLs. No SQL migration is required. Keep Email authentication enabled. In the password recovery email template (Authentication > Email Templates), the reset link must use `{{ .ConfirmationURL }}`. The default template already uses this. If the template was customized to use a different link or PKCE/token-hash callback, restore the default recovery template or adapt it deliberately. This site uses the existing implicit flow.
-
-Recommended: set the server-side minimum password length to 12 in the Email provider password security settings. Consider enabling the current-password requirement for ordinary password changes (recovery does not require the old password). Review email rate limits and configure custom SMTP before admitting creators outside the Supabase project team. Default Supabase email delivery may be restricted, slow or rate-limited. This release does not eliminate the need for an email for password recovery; normal login uses email and password without sending a link.
-
-## 2. GitHub: replace or add these four files under the existing worldroot-site folder
-
-- creator.html (replace)
-- assets/js/creator.js (replace)
-- password.html (new)
-- assets/js/password.js (new)
-
-Upload to the existing main branch, not a nested duplicate worldroot-site folder. Keep the existing portal-config.js and all profile assets. Commit, then confirm the Vercel production deployment is Ready. No Vercel setting changes.
-
-## 3. Use password setup or recovery
-
-1. Open https://worldroot-rgnk.vercel.app/creator.html and click Forgot password? Set or reset password. The same page is linked under My Profile > Account & access.
-2. Enter your existing account email and request the link. The same neutral response is shown for all addresses, including unknown accounts and delivery errors; it does not guarantee delivery or reveal membership.
-3. Open the most recent Supabase reset email. The verified callback opens password.html and displays the account email and two new-password fields. Use a unique password of at least 12 characters and no more than 72 UTF-8 bytes. Do not forward this link or share your password. If the link is invalid, expired or the page is reloaded, request a new link. The recovery session is deliberately not persisted.
-4. Save the new password. The page requests global sign-out to revoke existing refresh tokens (already-issued access tokens may remain valid until expiry), clears this tab's regular portal session and offers a link back to the creator login. A sign-out failure is reported separately from successful password saving.
-5. Return to the Creator Portal and sign in with the new password. Verify that the profile, photo, and roles are intact. On another device, test the new password and confirm the old password is rejected. Other tabs may require manual sign-out if their previous session still exists.
-
-First-time setup works for an existing eligible Auth user with access to the registered email. The administrator must still create/confirm or invite the account and provision an active creator record and roles. Reset does not create accounts or grant workspace access. Changing a password from My Profile uses the same email recovery process rather than a direct change form. Keep the existing magic-link fallback for regular sign-in.
-
-## 4. Tests and limitations
-
-JavaScript syntax checks and mocked DOM/Auth tests passed for recovery requests, neutral responses, valid/invalid callbacks, mismatched passwords, weak passwords, lost sessions, successful reset, global sign-out request and sign-out failure. These tests do not prove live Supabase email delivery or callback behavior. Test the whole flow on desktop and mobile before onboarding any external creators. No GitHub or Supabase changes were applied by the patch author. No MFA or custom email delivery is included.
+## Validation and limitations
+JavaScript syntax checked with Node. Package built from v0.3.2 replacement files; founder migration based on the supplied v0.2/v0.3 schemas. The database migration and security behavior have not been executed against your live project or a local PostgreSQL instance, and browser/mobile testing is outstanding. Treat as an initial build, not production security certification. No GitHub or Supabase changes have been made by the assistant.

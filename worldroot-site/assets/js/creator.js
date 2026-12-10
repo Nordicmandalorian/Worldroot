@@ -12,7 +12,7 @@
   function clearPrivate(){
     generation++;
     window.WRProfile?.clear();
-    $('private-content').hidden=true;
+    $('private-content').hidden=true; $('admin-link').hidden=true;
     $('project-list').replaceChildren(); $('role-list').replaceChildren();
     $('project-count').textContent='0'; $('role-count').textContent='0'; $('next-milestone').textContent='—';
     $('workspace-title').textContent='Your dashboard'; $('account-email').textContent='';
@@ -45,6 +45,7 @@
       if(!r.length)$('role-list').append(el('p','No roles assigned yet.','small-note'));
       r.forEach(item=>$('role-list').append(el('span',label(item.division)+' · '+label(item.role),'role-chip')));
       $('private-content').hidden=false; workspaceStatus('');
+      $('admin-link').hidden = !r.some(item=>item.division==='worldroot' && item.role==='administrator');
       window.WRProfile?.attach(client,user,profile.data,r.map(item=>label(item.division)+' · '+label(item.role))); 
     }catch(e){if(turn===generation)workspaceStatus('Unable to load workspace data. Contact your administrator or try again.');}
     finally{if(turn===generation)$('refresh').disabled=false;}
