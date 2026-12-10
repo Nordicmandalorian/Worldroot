@@ -2,9 +2,17 @@
 
 One Tree. Infinite Roots.
 
-**Baseline recorded:** December 10, 2026. **Live confirmed baseline:** v0.4. **Next package:** v0.4.1, prepared; not deployed or live-tested.
+**Baseline recorded:** December 10, 2026. **Live confirmed baseline:** v0.4. **Current package:** v0.4.2 public branding update, prepared; not deployed.
 
 This log distinguishes built features from user-verified production behavior. Keep this file at the repository root, outside the static `worldroot-site` deployment directory. Append release notes; retain past entries. Dates refer to the known development milestones, not independently verified commit timestamps.
+
+## [0.4.2] — Public division branding (prepared, 2026-12-10)
+- Added Skadiworx as the sixth public division; internal division page and external website links.
+- Added the supplied Records and Skadiworx logos as clickable homepage division cards and division-page emblems.
+- Updated public footers, About page, and the distinction between gaming and general software. Kept Mythgraven/Aeridane hierarchy intact.
+- Public website only; database division constraints, admin/invitation roles, project access and enhanced dashboard are unchanged and deferred to a coordinated backend release.
+- v0.4.1 Edge Function deployment and disabled-invitations response confirmed by user; live external invitations and security testing remain pending.
+- Verified baseline Git blob hashes, local routes, asset formats and ZIP integrity; live deployment not tested.
 
 ## [0.4.1] — Creator invitations (prepared, 2026-12-10)
 - Added founder-only invitation form, server-side Edge Function, atomic profile/initial-role provisioning and invitation acceptance indicators.
