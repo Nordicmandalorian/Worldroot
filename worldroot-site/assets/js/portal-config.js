@@ -1,6 +1,7 @@
-// Public browser configuration ONLY. Do not put a secret/service_role key here.
-// Fill these values from your Supabase project's Connect/API Keys panel.
+// Worldroot Creator Portal
+// Public Supabase configuration
+
 window.WORLDROOT_PORTAL = Object.freeze({
-  url: "",
-  publishableKey: ""
+  url: "https://chudqbdsgfwqikxjghft.supabase.co",
+  publishableKey: "sb_publishable_3o6pZWjQdsliQbn0e0_nOQ_QtXPoz5e"
 });
