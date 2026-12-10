@@ -63,7 +63,7 @@
     setLoginBusy(true);loginStatus('Signing in…');
     try{
       const {data,error}=await client.auth.signInWithPassword({email,password});
-      if(error||!data?.session?.user){loginStatus('Unable to sign in. Check your email and password, or try an email sign-in link.');return;}
+      if(error||!data?.session?.user){loginStatus('Unable to sign in. Check your email and password, or use Forgot password to set or reset it.');return;}
       $('password').value='';
       loginStatus('Opening your workspace…');
       // The existing auth state listener loads the private workspace.
@@ -91,7 +91,7 @@
       await loadSDK();
       client=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
       const callbackError=new URLSearchParams(location.hash.slice(1)).get('error') || new URLSearchParams(location.search).get('error');
-      client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'){showLogin('You have been signed out.');return;}if(event==='PASSWORD_RECOVERY'){showLogin('Password recovery is not supported in this version. Contact your administrator.');void client.auth.signOut({scope:'local'});return;}if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='USER_UPDATED'){if(session?.user){if(currentUser?.id!==session.user.id||event==='USER_UPDATED')showWorkspace(session.user);}else showLogin(callbackError?'This sign-in link could not be used. Request a fresh link.':undefined);}},0);});
+      client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'){showLogin('You have been signed out.');return;}if(event==='PASSWORD_RECOVERY'){showLogin('This recovery link opened the wrong page. Use Forgot password to request a fresh link.');void client.auth.signOut({scope:'local'});return;}if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='USER_UPDATED'){if(session?.user){if(currentUser?.id!==session.user.id||event==='USER_UPDATED')showWorkspace(session.user);}else showLogin(callbackError?'This email link could not be used. Request a fresh sign-in or password reset link.':undefined);}},0);});
       // Initial auth event waits for SDK URL/session initialization. Do not render private data until it completes.
     }catch{client=null;showLogin('The authentication service is unavailable. Please try again later.');}
   })();
