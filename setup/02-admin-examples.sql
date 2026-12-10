@@ -1,0 +1,16 @@
+-- Optional examples only. Replace placeholders and run selected blocks individually in the SQL Editor.
+-- Invite/create the auth user first in Authentication > Users; copy the actual user UUID.
+-- Activate the founder's profile and give the founder the global administrator role.
+-- INSERT INTO public.wr_creators (user_id,display_name,active) VALUES ('<FOUNDER_AUTH_UUID>','<DISPLAY_NAME>',true);
+-- INSERT INTO public.wr_roles (user_id,division,role) VALUES ('<FOUNDER_AUTH_UUID>','worldroot','administrator');
+-- INSERT INTO public.wr_roles (user_id,division,role) VALUES ('<FOUNDER_AUTH_UUID>','publishing','author');
+-- Add another creator (never give administrator access by default):
+-- INSERT INTO public.wr_creators (user_id,display_name,active) VALUES ('<CREATOR_AUTH_UUID>','<DISPLAY_NAME>',true);
+-- INSERT INTO public.wr_roles (user_id,division,role) VALUES ('<CREATOR_AUTH_UUID>','publishing','author');
+-- Add a test project and copy the returned project UUID. Use non-confidential test data only.
+-- INSERT INTO public.wr_projects (title,division,stage,summary) VALUES ('Test project','publishing','Drafting','Test access only') RETURNING id;
+-- Assign the project explicitly (division roles alone do not grant access to a project):
+-- INSERT INTO public.wr_project_members (project_id,user_id) VALUES ('<PROJECT_UUID>','<CREATOR_AUTH_UUID>');
+-- Revoke access immediately at the database level:
+-- UPDATE public.wr_creators SET active=false WHERE user_id='<CREATOR_AUTH_UUID>';
+-- DELETE FROM public.wr_project_members WHERE user_id='<CREATOR_AUTH_UUID>' AND project_id='<PROJECT_UUID>';
