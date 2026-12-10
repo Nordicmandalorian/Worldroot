@@ -5,7 +5,7 @@
   const status = msg => { $('password-status').textContent = msg; };
   const callback = new URLSearchParams(location.hash.slice(1));
   const query = new URLSearchParams(location.search);
-  const recoveryCallback = callback.get('type') === 'recovery' && !!callback.get('access_token') && !!callback.get('refresh_token');
+  const recoveryCallback = ['recovery','invite'].includes(callback.get('type')) && !!callback.get('access_token') && !!callback.get('refresh_token');
   const hasCallbackError = callback.has('error') || callback.has('error_code') || query.has('error') || query.has('error_code');
   const unexpectedCallback = !!location.hash && location.hash !== '#' && !recoveryCallback;
   let client = null, mode = recoveryCallback ? 'checking' : 'request', busy = false, verifiedUser = null;
@@ -24,7 +24,7 @@
     verifiedUser = null; clearPasswords(); $('recovery-account').textContent = ''; mode = 'request'; stripCallback(); render(); status(message);
   }
   function acceptRecovery(session) {
-    // Only a fresh recovery callback on this separate, non-persistent client may open the reset form.
+    // Only a fresh invite or recovery callback on this separate, non-persistent client may open the reset form.
     if (mode !== 'checking' || !recoveryCallback || !session?.user?.id) return;
     verifiedUser = session.user.id; $('recovery-account').textContent = session.user.email || 'Verified account';
     mode = 'reset'; stripCallback(); render(); status('Email link verified. Choose your new password.');
@@ -88,7 +88,7 @@
       client = window.supabase.createClient(config.url, config.publishableKey, {auth:{persistSession:false,autoRefreshToken:false,storageKey:'worldroot-password-recovery',detectSessionInUrl:mode==='checking',flowType:'implicit'}});
       client.auth.onAuthStateChange((event, session) => {
         // Do not call other auth methods inside the event callback.
-        if (mode === 'checking' && event === 'PASSWORD_RECOVERY') acceptRecovery(session);
+        if (mode === 'checking' && (event === 'PASSWORD_RECOVERY' || (callback.get('type')==='invite' && event==='SIGNED_IN'))) acceptRecovery(session);
         if (mode === 'checking' && event === 'INITIAL_SESSION') {
           // This client has no persisted session. A session at initialization can only originate from the recovery callback.
           if (session?.user) acceptRecovery(session);

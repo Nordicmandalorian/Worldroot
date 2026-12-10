@@ -1,0 +1,61 @@
+# Worldroot Development Changelog
+
+One Tree. Infinite Roots.
+
+**Baseline recorded:** December 10, 2026. **Live confirmed baseline:** v0.4. **Next package:** v0.4.1, prepared; not deployed or live-tested.
+
+This log distinguishes built features from user-verified production behavior. Keep this file at the repository root, outside the static `worldroot-site` deployment directory. Append release notes; retain past entries. Dates refer to the known development milestones, not independently verified commit timestamps.
+
+## [0.4.1] — Creator invitations (prepared, 2026-12-10)
+- Added founder-only invitation form, server-side Edge Function, atomic profile/initial-role provisioning and invitation acceptance indicators.
+- Extended password setup to accept verified invitation callbacks in addition to recovery callbacks.
+- Added preflight checks for existing accounts, explicit sending enable switch, partial-success guidance, and audit entry on successful provisioning.
+- Migration: `setup/05-creator-invitations.sql`. Edge Function: `worldroot-invite`. No new browser secrets or modifications to existing project records.
+- Validation: source syntax checked; deployment, live delivery, database execution and non-founder rejection still require testing.
+- Deferred: public creator IDs, invitation resend automation, branded email templates, multiple roles at invitation time, division leadership. Existing role editor handles extra assignments.
+
+## [0.4] — Founder administration (live confirmed 2026-12-10)
+- Added founder registry, protected founder role, command center, creator directory, account activation, role administration, division overview, project creation/editing/assignment and recent activity log.
+- Migration: `setup/04-founder-admin.sql`.
+- Installation issue: dashboard initially rejected access because migration objects were absent; executing the migration resolved the issue.
+- User confirmed administration access and real projects visible in creator dashboard. Eight project cards were visible in the supplied screenshots. Full multi-user permission and mutation audit still pending.
+
+## [0.3.2] — Password recovery (live confirmed 2026-12-10)
+- First-time password setup and reset using verified email links; recovery redirects to `password.html`; password confirmation and minimum length check.
+- Added separate non-persistent recovery client and global sign-out attempt after reset.
+- Supabase default email rate limit and SMTP timeouts encountered. Resend configured; later delivery and completed password setup confirmed by user and dashboard screenshot.
+- External delivery to new creators not yet verified; sender domain outstanding.
+
+## [0.3.1] — Password login
+- Email/password primary login with optional magic-link fallback, mobile autofill support.
+- Existing founder and profile preserved. Password login confirmed in the subsequent authentication milestone.
+
+## [0.3] — Creator profiles
+- Editable private identity, alias, pronouns, headline, focus, biography, website/portfolio links and private avatar storage.
+- Migration: `setup/03-creator-profiles.sql`.
+- User confirmed profile editing, photo upload and photo persistence. Public profile publishing not implemented.
+
+## [0.2] — Creator portal foundation
+- Invitation-only auth, active creator profile, division roles, assigned projects, milestone dashboard and row-level access rules.
+- Migration: `setup/01-portal-schema.sql`; founder provisioned using admin SQL after creating the auth account.
+- User confirmed live sign-in and seven assigned roles.
+
+## [0.1] — Public website
+- Worldroot home, Publishing, Gaming, Productions, Records, Art, Our Worlds, News, About and Creator Portal placeholder.
+- GitHub + Vercel deployment; fixed root directory configuration (`worldroot-site`).
+- Mythgraven correction patch: Mythgraven is the overarching setting; Aeridane is a world within it. Updated public worlds/home/publishing copy in a separate patch; live correction not independently verified here.
+
+## Open issues / upcoming work
+- Verify sending domain, external invitations, non-founder access denial, account deactivation, project membership isolation and avatar isolation before external onboarding.
+- Disable tracking on authentication email links, retain invitation-only signups, check recovery after provider changes.
+- v0.4.2: compact project dashboard, filters, active/published separation.
+- v0.4.3: individual project workspaces, progress, milestones/calendar, IP and rights classification.
+- v0.5: Publishing Desk; v0.6: manuscript/assets; v0.7: editorial workflow; v0.8: Mythgraven lore/canon; v0.9: other division workspaces; v1.0: integrated portal.
+- Additional roadmap: MFA, device sessions, public profile approvals, branded auth emails, stable human-facing creator IDs, automated invitation recovery/resend.
+
+## Release entry template
+- Version / date / status (prepared, deployed, verified)
+- Added / changed / fixed
+- Files changed / migration order / backend settings
+- Validation evidence and known issues
+- Rollback procedure / next steps
