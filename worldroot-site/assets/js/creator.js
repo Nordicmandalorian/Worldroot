@@ -17,9 +17,9 @@
     $('project-count').textContent='0'; $('role-count').textContent='0'; $('next-milestone').textContent='—';
     $('workspace-title').textContent='Your dashboard'; $('account-email').textContent='';
   }
-  function showLogin(message='Enter your invited email address to request a sign-in link.'){
+  function showLogin(message='Enter your Worldroot email address and password.'){
     currentUser=null; clearPrivate(); $('workspace').hidden=true; $('login-panel').hidden=false;
-    $('email').disabled=!client; $('login-submit').disabled=!client; loginStatus(message);
+    $('password').value=''; setLoginBusy(false); loginStatus(message);
   }
   async function showWorkspace(user){
     currentUser=user; clearPrivate(); const turn=generation;
@@ -51,12 +51,35 @@
   }
   function publicConfigValid(){try{const u=new URL(config.url);return u.protocol==='https:' && u.hostname.endsWith('.supabase.co') && u.pathname==='/' && !u.search && !u.hash && /^sb_publishable_[A-Za-z0-9_-]+$/.test(config.publishableKey);}catch{return false;}}
   function loadSDK(){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0';s.crossOrigin='anonymous';s.onload=resolve;s.onerror=reject;document.head.append(s);});}
+  let loginBusy=false;
+  function setLoginBusy(busy){
+    loginBusy=busy;
+    for(const id of ['email','password','login-submit','login-link']) $(id).disabled=busy||!client;
+  }
   $('login-form').addEventListener('submit',async e=>{
-    e.preventDefault();if(!client)return;const email=$('email').value.trim();if(!email)return;
-    $('login-submit').disabled=true;loginStatus('Requesting your sign-in link…');
-    try{const redirect=new URL(location.pathname,location.origin).href;await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:redirect}});loginStatus('If this address is eligible, check your inbox for a sign-in link. If nothing arrives, contact your administrator.');}
-    catch{loginStatus('If this address is eligible, check your inbox for a sign-in link. If nothing arrives, contact your administrator.');}
-    finally{$('login-submit').disabled=false;}
+    e.preventDefault();if(!client||loginBusy)return;
+    const email=$('email').value.trim(), password=$('password').value;
+    if(!email||!password)return;
+    setLoginBusy(true);loginStatus('Signing in…');
+    try{
+      const {data,error}=await client.auth.signInWithPassword({email,password});
+      if(error||!data?.session?.user){loginStatus('Unable to sign in. Check your email and password, or try an email sign-in link.');return;}
+      $('password').value='';
+      loginStatus('Opening your workspace…');
+      // The existing auth state listener loads the private workspace.
+    }catch{loginStatus('Unable to sign in right now. Please try again.');}
+    finally{setLoginBusy(false);}
+  });
+  $('login-link').addEventListener('click',async()=>{
+    if(!client||loginBusy)return;
+    if(!$('email').reportValidity())return;
+    const email=$('email').value.trim();if(!email)return;
+    $('password').value='';setLoginBusy(true);loginStatus('Requesting your sign-in link…');
+    try{
+      const redirect=new URL(location.pathname,location.origin).href;
+      await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:redirect}});
+    }catch{/* Do not disclose account eligibility. */}
+    finally{loginStatus('If this address is eligible, check your inbox for a sign-in link. If nothing arrives, contact your administrator.');setLoginBusy(false);}
   });
   $('logout').addEventListener('click',async()=>{const user=currentUser;clearPrivate();$('logout').disabled=true;workspaceStatus('Signing out…');try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;showLogin('You have been signed out.');}catch{if(currentUser&&user)await showWorkspace(user);workspaceStatus('Sign-out failed. Try again or close this browser tab.');}finally{$('logout').disabled=false;}});
   $('refresh').addEventListener('click',()=>{if(currentUser)showWorkspace(currentUser);});
@@ -68,7 +91,7 @@
       await loadSDK();
       client=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
       const callbackError=new URLSearchParams(location.hash.slice(1)).get('error') || new URLSearchParams(location.search).get('error');
-      client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'){showLogin('You have been signed out.');return;}if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='USER_UPDATED'){if(session?.user){if(currentUser?.id!==session.user.id||event==='USER_UPDATED')showWorkspace(session.user);}else showLogin(callbackError?'This sign-in link could not be used. Request a fresh link.':undefined);}},0);});
+      client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'){showLogin('You have been signed out.');return;}if(event==='PASSWORD_RECOVERY'){showLogin('Password recovery is not supported in this version. Contact your administrator.');void client.auth.signOut({scope:'local'});return;}if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='USER_UPDATED'){if(session?.user){if(currentUser?.id!==session.user.id||event==='USER_UPDATED')showWorkspace(session.user);}else showLogin(callbackError?'This sign-in link could not be used. Request a fresh link.':undefined);}},0);});
       // Initial auth event waits for SDK URL/session initialization. Do not render private data until it completes.
     }catch{client=null;showLogin('The authentication service is unavailable. Please try again later.');}
   })();
