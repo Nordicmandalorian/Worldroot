@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const config = window.WORLDROOT_PORTAL || {};
-  const labels = {worldroot:'Worldroot',publishing:'Worldroot Publishing',gaming:'Nidhogg Gaming',productions:'Worldroot Productions',records:'Worldroot Records',art:'Worldroot Art',skadiworx:'Skadiworx',administrator:'Administrator',author:'Author',editor:'Editor',developer:'Developer',producer:'Producer',musician:'Musician',artist:'Artist',contributor:'Contributor'};
+  const labels = {worldroot:'Worldroot',publishing:'Worldroot Publishing',gaming:'Nidhogg Gaming',productions:'Worldroot Productions',records:'Worldroot Records',art:"The Artisan's Corner",skadiworx:'Skadiworx',administrator:'Administrator',author:'Author',editor:'Editor',developer:'Developer',producer:'Producer',musician:'Musician',artist:'Artist',contributor:'Contributor'};
   const label = value => labels[value] || String(value || '—');
   const date = value => value ? new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z')) : 'Not scheduled';
   const el = (tag, value, cls) => { const n = document.createElement(tag); if(value != null) n.textContent=String(value); if(cls)n.className=cls; return n; };

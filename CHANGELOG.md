@@ -2,9 +2,18 @@
 
 One Tree. Infinite Roots.
 
-**Baseline recorded:** December 10, 2026. **Live reported baseline:** v0.4.3 Skadiworx integration, external invitation delivery and multi-user permission checks (user-reported). **Current package:** v0.4.3.1 official domain migration, prepared; website deployment and end-to-end verification pending.
+**Baseline recorded:** December 10, 2026. **Live reported baseline:** v0.4.3 Skadiworx integration, external invitation delivery and multi-user permission checks (user-reported). **Current package:** v0.4.3.2 public navigation, Artisan's Corner, Bazaar preview and onboarding clarity; prepared for testing. User reports canonical-domain redirect, founder login, account recovery and new invitation delivery working. New invitee acceptance remains pending.
 
 This log distinguishes built features from user-verified production behavior. Keep this file at the repository root, outside the static `worldroot-site` deployment directory. Append release notes; retain past entries. Dates refer to the known development milestones, not independently verified commit timestamps.
+
+## [0.4.3.2] — Artisan's Corner, Bazaar preview and usability (prepared, 2026-12-11)
+- Rename Worldroot Art to The Artisan's Corner in the public website, creator role/project labels and founder administration. Keep `art` as the database division key and `art.html` as the existing route.
+- Add The Bazaar to shared public navigation and footers, plus a homepage feature and `bazaar.html` coming-soon page. This is a shared shop preview, not a seventh division. No payments, inventory, orders or checkout yet.
+- Clarify first-time setup, expired links, project assignments and profile onboarding; show a clearer founder-only denial message. Extend the mobile menu breakpoint and bump cache versions for changed scripts and styles.
+- Use existing Worldroot branding and the art icon temporarily. Custom Artisan's Corner and Bazaar logos are not included, pending approved assets.
+- Preserve existing canonical origin, invitation function, session logic, Supabase schema, roles and permissions. No new backend operations or settings.
+- Pending after deployment: public navigation on desktop/mobile, creator/profile access, admin invitation and assignment behavior, and second author's acceptance. Prior invitation delivery reported working after canonical redirect correction.
+- Prioritize v0.4.4 usability: project search/filters, active versus completed projects, clearer milestones, mobile layout and founder workflow improvements. Progress and task tracking require a separately tested data model. Defer live store payments and fulfillment until designed and secured.
 
 ## [0.4.3.1] — Official domain migration (prepared, 2026-12-11)
 - Set the canonical invitation origin and password setup destination to `https://theworldroot.com`; synchronize the repository Edge Function source with the user-reported live update.
