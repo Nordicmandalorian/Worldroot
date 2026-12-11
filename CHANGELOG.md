@@ -2,9 +2,17 @@
 
 One Tree. Infinite Roots.
 
-**Baseline recorded:** December 10, 2026. **Live reported baseline:** v0.4.3 Skadiworx integration, external invitation delivery and multi-user permission checks (user-reported). **Current package:** v0.4.3.2 public navigation, Artisan's Corner, Bazaar preview and onboarding clarity; prepared for testing. User reports canonical-domain redirect, founder login, account recovery and new invitation delivery working. New invitee acceptance remains pending.
+**Baseline recorded:** December 10, 2026. **Live reported baseline:** v0.4.3 Skadiworx integration, external invitation delivery and multi-user permission checks (user-reported). **Current package:** v0.4.3.3 cumulative public branding and founder workbench; prepared for testing. User reports canonical-domain redirect, founder login, account recovery and new invitation delivery working. New invitee acceptance remains pending.
 
 This log distinguishes built features from user-verified production behavior. Keep this file at the repository root, outside the static `worldroot-site` deployment directory. Append release notes; retain past entries. Dates refer to the known development milestones, not independently verified commit timestamps.
+
+## [0.4.3.3] — Official emblems and founder workbench (prepared, 2026-12-11)
+- Includes the v0.4.3.2 public and onboarding changes, so it can be applied whether or not that patch was installed.
+- Use the two supplied WebP emblems unchanged: The Artisan's Corner division card and page, and clickable Bazaar homepage feature and shop preview.
+- Founder Administration now has single-panel Command Center, Creators, Projects and Activity tabs; clickable dashboard metrics and division cards; searchable creator and project lists; direct selection of existing records; project division filter; a new-project button; and on-demand invitation form.
+- Existing founder RPCs continue to support account activation/deactivation, role assignment/revocation, project detail edits, and membership assignment/removal. Add project assignment/removal from the selected creator view. No schema or permissions changes. Existing creator personal profile/email editing remains outside the founder interface.
+- No checkout, orders, payment collection, or branded authentication email changes. Preserve canonical origin and the working invitation service.
+- Production deployment and real-account retest remain pending, including the newest invitee's acceptance.
 
 ## [0.4.3.2] — Artisan's Corner, Bazaar preview and usability (prepared, 2026-12-11)
 - Rename Worldroot Art to The Artisan's Corner in the public website, creator role/project labels and founder administration. Keep `art` as the database division key and `art.html` as the existing route.
