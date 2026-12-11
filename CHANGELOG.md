@@ -2,9 +2,18 @@
 
 One Tree. Infinite Roots.
 
-**Baseline recorded:** December 10, 2026. **Live confirmed baseline:** v0.4 administration, v0.4.2 public branding (user-reported installation). **Current package:** v0.4.3 Skadiworx backend integration, prepared; not deployed.
+**Baseline recorded:** December 10, 2026. **Live reported baseline:** v0.4.3 Skadiworx integration, external invitation delivery and multi-user permission checks (user-reported). **Current package:** v0.4.3.1 official domain migration, prepared; website deployment and end-to-end verification pending.
 
 This log distinguishes built features from user-verified production behavior. Keep this file at the repository root, outside the static `worldroot-site` deployment directory. Append release notes; retain past entries. Dates refer to the known development milestones, not independently verified commit timestamps.
+
+## [0.4.3.1] — Official domain migration (prepared, 2026-12-11)
+- Set the canonical invitation origin and password setup destination to `https://theworldroot.com`; synchronize the repository Edge Function source with the user-reported live update.
+- Update the founder Administration invitation-origin guard and bump its script cache version. Creator and password scripts already derive redirects from the current origin.
+- User reports domain purchase and connection to Vercel, Supabase Site URL and redirect allowlist updates, and deployment of the lowercase `worldroot-invite` function with the new origin.
+- No schema, role, account, secret or SMTP changes. Retain the existing verified email sender during migration.
+- Pending: public access without Vercel authentication, website redeployment, login on new origin, fresh password setup/recovery for an existing invitee, new invitation delivery and acceptance. Existing links pointing to the old domain may remain blocked. Branded mail migration deferred until access is working.
+- Source baselines matched to current GitHub blob hashes. Local syntax and ZIP checks performed; no live deployment test performed by this patch.
+- Backlog: rename Worldroot Art to The Artisan's Corner (retain internal `art` division ID); add The Bazaar storefront tab and future direct sales. Neither branding change is included in this patch.
 
 ## [0.4.3] — Skadiworx backend integration (prepared, 2026-12-10)
 - Added `skadiworx` to role/project constraints, founder role management and invitation provisioning; existing access policies and founder safeguards remain unchanged.

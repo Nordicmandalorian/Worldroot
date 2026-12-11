@@ -19,7 +19,7 @@ async function mutate(action,data){if(!state||busy)return;busy=true;const turn=e
 for(const select of document.querySelectorAll('.division-options'))options(select,Object.entries(names),'publishing');
 $('invite-form').addEventListener('submit',async e=>{
  e.preventDefault();if(!state||busy)return;const form=e.target,input=Object.fromEntries(new FormData(form));
- if(location.origin!=='https://worldroot-rgnk.vercel.app'){$('invite-status').textContent='Invitations must be sent from https://worldroot-rgnk.vercel.app. Sign in there before trying again.';return;}
+ if(location.origin!=='https://theworldroot.com'){$('invite-status').textContent='Invitations must be sent from https://theworldroot.com. Sign in there before trying again.';return;}
  if(!confirm('Send a Worldroot invitation to '+input.email+'?'))return;
  busy=true;const turn=epoch;const button=$('invite-submit');button.disabled=true;const status=$('invite-status');status.textContent='Checking founder access and requesting invitation…';
  try{const {data,error}=await client.auth.getSession();if(turn!==epoch)return;if(error||!data.session?.access_token)throw Error('session');

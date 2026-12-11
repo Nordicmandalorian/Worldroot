@@ -1,6 +1,6 @@
 // Deploy only to Supabase Edge Functions, never to the static website.
 import { createClient } from 'npm:@supabase/supabase-js@2.120.0';
-const origin='https://worldroot-rgnk.vercel.app';
+const origin='https://theworldroot.com';
 const allowedRoles=new Set(['author','editor','developer','producer','musician','artist','contributor']);
 const allowedDivisions=new Set(['worldroot','publishing','gaming','productions','records','art','skadiworx']);
 const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'};
