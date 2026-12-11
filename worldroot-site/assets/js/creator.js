@@ -11,7 +11,7 @@
   const workspaceStatus = msg => $('workspace-status').textContent=msg;
   function clearPrivate(){
     generation++;
-    window.WRProfile?.clear(); window.WRPrivacy.clear();
+    window.WRProfile?.clear(); window.WRPrivacy.clear(); window.WRStudio.clear();
     $('private-content').hidden=true; $('admin-link').hidden=true;
     $('project-list').replaceChildren(); $('role-list').replaceChildren();
     $('project-count').textContent='0'; $('role-count').textContent='0'; $('next-milestone').textContent='—';
@@ -34,21 +34,21 @@
       if(!profile.data || !profile.data.active){workspaceStatus('Your account is signed in, but workspace access has not been activated. Contact your administrator.');return;}
       const [roles,projects]=await Promise.all([
         client.from('wr_roles').select('division,role').eq('user_id',user.id).order('division'),
-        client.from('wr_projects').select('id,title,division,stage,summary,milestone_date').order('milestone_date',{ascending:true,nullsFirst:false}).order('title')
+        client.from('wr_projects').select('id,title,division,stage,summary,milestone_date,archived').order('milestone_date',{ascending:true,nullsFirst:false}).order('title')
       ]);
       if(turn!==generation)return;
       if(roles.error||projects.error)throw roles.error||projects.error;
       const r=roles.data||[],p=projects.data||[];
       $('workspace-title').textContent='Welcome, '+profile.data.display_name+'.';
       $('project-count').textContent=p.length; $('role-count').textContent=r.length;
-      const today=new Date().toISOString().slice(0,10);const next=p.find(item=>item.milestone_date && item.milestone_date>=today);$('next-milestone').textContent=next?date(next.milestone_date):'—';
-      if(!p.length)$('project-list').append(el('p','No projects assigned yet. Your administrator will add them here.','small-note'));
+      const today=new Date().toISOString().slice(0,10);const next=p.find(item=>!item.archived && item.milestone_date && item.milestone_date>=today);$('next-milestone').textContent=next?date(next.milestone_date):'—';
+      if(!p.length)$('project-list').append(el('p','No projects yet. Create one in My Projects or ask an administrator for an assignment.','small-note'));
       p.forEach(item=>{const card=el('article',null,'portal-project');card.append(el('span',label(item.division),'tag'),el('h4',item.title),el('p','Stage: '+item.stage),el('p',item.summary||'No project summary provided.'),el('p','Milestone: '+date(item.milestone_date)));$('project-list').append(card);});
       if(!r.length)$('role-list').append(el('p','No roles assigned yet.','small-note'));
       r.forEach(item=>$('role-list').append(el('span',label(item.division)+' · '+label(item.role),'role-chip')));
       $('private-content').hidden=false; workspaceStatus('');
       $('admin-link').hidden = !r.some(item=>item.division==='worldroot' && item.role==='administrator');
-      window.WRProfile?.attach(client,user,profile.data,r.map(item=>label(item.division)+' · '+label(item.role))); window.WRPrivacy.attach(); 
+      window.WRProfile?.attach(client,user,profile.data,r.map(item=>label(item.division)+' · '+label(item.role))); window.WRPrivacy.attach(); window.WRStudio.attach(client,user,r,()=>turn===generation); if(location.hash==='#studio')window.WRStudio.open('project'); 
     }catch(e){if(turn===generation)workspaceStatus('Unable to verify privacy acknowledgement or load workspace data. Refresh or contact Worldroot Administration.');}
     finally{if(turn===generation)$('refresh').disabled=false;}
   }

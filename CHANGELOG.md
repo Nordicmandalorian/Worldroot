@@ -1,3 +1,13 @@
+# Worldroot — v0.4.4 release notes
+
+## v0.4.4 — Creator Independence (prepared, not deployed)
+
+- Delegated global Worldroot Administrator access with immutable founder protections and self-account safeguards.
+- Owner-managed My Projects and My Worlds studios; project progress, archive, management transfer, official designation requests, public world review and dynamic Our Worlds.
+- Migration 08 retains existing projects, seeds Mythgraven and Aeridane, and requires Privacy Policy / Terms v1.1 acknowledgement. Existing v1.0 documents retained.
+- Permanent account deletion and cancellation remain disabled; no activation until a separate secured deletion release. No domain or email infrastructure changes.
+- In-memory mocked browser flow and static checks passed; live SQL and permission testing pending. Follow README-v0.4.4.md.
+
 # Worldroot Development Changelog
 
 One Tree. Infinite Roots.
