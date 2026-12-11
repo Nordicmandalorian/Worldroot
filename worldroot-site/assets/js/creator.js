@@ -11,7 +11,7 @@
   const workspaceStatus = msg => $('workspace-status').textContent=msg;
   function clearPrivate(){
     generation++;
-    window.WRProfile?.clear();
+    window.WRProfile?.clear(); window.WRPrivacy.clear();
     $('private-content').hidden=true; $('admin-link').hidden=true;
     $('project-list').replaceChildren(); $('role-list').replaceChildren();
     $('project-count').textContent='0'; $('role-count').textContent='0'; $('next-milestone').textContent='—';
@@ -26,6 +26,8 @@
     $('login-panel').hidden=true; $('workspace').hidden=false; $('account-email').textContent=user.email || '';
     workspaceStatus('Loading your private workspace…'); $('refresh').disabled=true;
     try{
+      if(!await window.WRPrivacy.check(client,user,()=>turn===generation,()=>showWorkspace(user),()=>$('logout').click()))return;
+      if(turn!==generation)return;
       const profile=await client.from('wr_creators').select('display_name,active').eq('user_id',user.id).maybeSingle();
       if(turn!==generation)return;
       if(profile.error)throw profile.error;
@@ -46,8 +48,8 @@
       r.forEach(item=>$('role-list').append(el('span',label(item.division)+' · '+label(item.role),'role-chip')));
       $('private-content').hidden=false; workspaceStatus('');
       $('admin-link').hidden = !r.some(item=>item.division==='worldroot' && item.role==='administrator');
-      window.WRProfile?.attach(client,user,profile.data,r.map(item=>label(item.division)+' · '+label(item.role))); 
-    }catch(e){if(turn===generation)workspaceStatus('Unable to load workspace data. Contact your administrator or try again.');}
+      window.WRProfile?.attach(client,user,profile.data,r.map(item=>label(item.division)+' · '+label(item.role))); window.WRPrivacy.attach(); 
+    }catch(e){if(turn===generation)workspaceStatus('Unable to verify privacy acknowledgement or load workspace data. Refresh or contact Worldroot Administration.');}
     finally{if(turn===generation)$('refresh').disabled=false;}
   }
   function publicConfigValid(){try{const u=new URL(config.url);return u.protocol==='https:' && u.hostname.endsWith('.supabase.co') && u.pathname==='/' && !u.search && !u.hash && /^sb_publishable_[A-Za-z0-9_-]+$/.test(config.publishableKey);}catch{return false;}}

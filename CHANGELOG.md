@@ -2,9 +2,17 @@
 
 One Tree. Infinite Roots.
 
-**Baseline recorded:** December 10, 2026. **Live reported baseline:** v0.4.3 Skadiworx integration, external invitation delivery and multi-user permission checks (user-reported). **Current package:** v0.4.3.3 cumulative public branding and founder workbench; prepared for testing. User reports canonical-domain redirect, founder login, account recovery and new invitation delivery working. New invitee acceptance remains pending.
+**Baseline recorded:** December 10, 2026. **Live reported baseline:** v0.4.3 Skadiworx integration, external invitation delivery and multi-user permission checks (user-reported). **Current package:** v0.4.3.4 creator privacy, directory and account management; prepared for controlled installation and testing. User reports canonical-domain redirect, founder login, account recovery and new invitation delivery working. New invitee acceptance remains pending.
 
 This log distinguishes built features from user-verified production behavior. Keep this file at the repository root, outside the static `worldroot-site` deployment directory. Append release notes; retain past entries. Dates refer to the known development milestones, not independently verified commit timestamps.
+
+## [0.4.3.4] — Privacy, creator identity and account management (prepared, 2026-12-11)
+- Add Privacy Policy v1.0, Terms of Use v1.0, account deletion instructions and a mandatory server-recorded acknowledgement dialog; existing creators and founder must accept. Proposed adult-only beta and private-by-default directory require owner review before adoption.
+- Add authenticated Creator Directory with opt-in pen name, photograph and biography, preview, and private-by-default controls. No public listing or personal-name fallback.
+- Add read-only founder profile viewer, account and acceptance status, password reset requests, unused-invitation cancellation and permanent deletion with explicit email confirmation, founder reauthentication and audit records. Keep personal profile editing owner-only.
+- Migration `setup/07-creator-privacy-and-accounts.sql` gates private access; new `worldroot-account-management` Edge Function proxies authorized avatars and account operations. Permanent deletion defaults disabled until disposable-account tests pass. Shared projects retained, failed cleanup reported as incomplete.
+- Standardize copyright to Worldroot Enterprises © 2026. (website footer year rolls over automatically). Preserve Artisan’s Corner and Bazaar branding, domain, invitation function and existing project data. No SMTP changes or checkout.
+- Local JS syntax, TypeScript transpilation and mocked Chromium interaction checks passed. Live migration, policy compliance review, RLS, email/photograph access, actual account deletion and end-to-end verification remain pending. See README-v0.4.3.4.md.
 
 ## [0.4.3.3] — Official emblems and founder workbench (prepared, 2026-12-11)
 - Includes the v0.4.3.2 public and onboarding changes, so it can be applied whether or not that patch was installed.
