@@ -2,7 +2,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.120.0';
 const origin='https://worldroot-rgnk.vercel.app';
 const allowedRoles=new Set(['author','editor','developer','producer','musician','artist','contributor']);
-const allowedDivisions=new Set(['worldroot','publishing','gaming','productions','records','art']);
+const allowedDivisions=new Set(['worldroot','publishing','gaming','productions','records','art','skadiworx']);
 const cors={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'};
 const reply=(status:number, body:Record<string,unknown>)=>new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store'}});
 function key(modern:string,legacy:string){try{const value=JSON.parse(Deno.env.get(modern)||'{}').default;if(typeof value==='string'&&value)return value;}catch{/* fall back */}return Deno.env.get(legacy)||'';}

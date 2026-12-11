@@ -2,9 +2,17 @@
 
 One Tree. Infinite Roots.
 
-**Baseline recorded:** December 10, 2026. **Live confirmed baseline:** v0.4. **Current package:** v0.4.2 public branding update, prepared; not deployed.
+**Baseline recorded:** December 10, 2026. **Live confirmed baseline:** v0.4 administration, v0.4.2 public branding (user-reported installation). **Current package:** v0.4.3 Skadiworx backend integration, prepared; not deployed.
 
 This log distinguishes built features from user-verified production behavior. Keep this file at the repository root, outside the static `worldroot-site` deployment directory. Append release notes; retain past entries. Dates refer to the known development milestones, not independently verified commit timestamps.
+
+## [0.4.3] — Skadiworx backend integration (prepared, 2026-12-10)
+- Added `skadiworx` to role/project constraints, founder role management and invitation provisioning; existing access policies and founder safeguards remain unchanged.
+- Added Skadiworx to administration division cards, project/role/invite selectors, creator dashboard labels, and creator portal links.
+- Updated the existing `worldroot-invite` Edge Function allowlist. Canonical origin remains `https://worldroot-rgnk.vercel.app`; admin interface now explains mismatches before sending.
+- Migration: `setup/06-skadiworx-integration.sql`; read-only verification query included. Optional founder developer role; no automatic project transfers or new role types.
+- Resend: DNS records manually added and reported verified; overall sending readiness, new sender and external invitation test still pending. Keep invitation switch false until ready.
+- Source baselines matched against GitHub; syntax and package checks performed locally. Live migration, Edge Function deployment and multi-user tests pending.
 
 ## [0.4.2] — Public division branding (prepared, 2026-12-10)
 - Added Skadiworx as the sixth public division; internal division page and external website links.
@@ -56,8 +64,8 @@ This log distinguishes built features from user-verified production behavior. Ke
 ## Open issues / upcoming work
 - Verify sending domain, external invitations, non-founder access denial, account deactivation, project membership isolation and avatar isolation before external onboarding.
 - Disable tracking on authentication email links, retain invitation-only signups, check recovery after provider changes.
-- v0.4.2: compact project dashboard, filters, active/published separation.
-- v0.4.3: individual project workspaces, progress, milestones/calendar, IP and rights classification.
+- v0.4.4: compact project dashboard, filters, active/published separation.
+- v0.4.5: individual project workspaces, progress, milestones/calendar, IP and rights classification.
 - v0.5: Publishing Desk; v0.6: manuscript/assets; v0.7: editorial workflow; v0.8: Mythgraven lore/canon; v0.9: other division workspaces; v1.0: integrated portal.
 - Additional roadmap: MFA, device sessions, public profile approvals, branded auth emails, stable human-facing creator IDs, automated invitation recovery/resend.
 
